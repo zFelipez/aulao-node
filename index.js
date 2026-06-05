@@ -1,10 +1,19 @@
-const { Person } = require("./person");
+// const { Person } = require("./person");
 
-const person = new Person("felipe");
+// const person = new Person("felipe");
 
 //require("./modules/fs");
 
-require('./modules/http')
+//require('./modules/http')
+ 
 
+import { config } from "dotenv";
 
-console.log(person.sayName());
+import { connectToDatabase } from "./src/database/connect.js";
+
+config();
+
+connectToDatabase();
+
+await import("./modules/express.js");
+// console.log(person.sayName());
